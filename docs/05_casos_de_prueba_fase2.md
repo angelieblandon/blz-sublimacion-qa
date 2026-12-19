@@ -265,12 +265,12 @@
 | ID | Escenario | Técnica | Precondición | Pasos | Resultado esperado | Ej. |
 |---|---|---|---|---|---|---|
 | TC-109 | Cancelar un pedido sin pagar | EP | el pedido "BLZ-2026-000001" de Rosa en "Pendiente de pago" con 12 tazas blancas | Rosa lo cancela con el motivo "Ya no lo necesito" | responde 200 y el pedido queda "Cancelado" con reembolso "No aplica"; el stock de "Taza blanca 11 oz" aumenta en 12 | API |
-| TC-110 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "Pendiente de pago" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "No aplica" | API |
-| TC-111 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "Pago por validar" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
-| TC-112 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "Diseño en revisión" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
-| TC-113 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "Diseño observado" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
-| TC-114 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "En producción" | Rosa intenta cancelarlo | responde 409 ESTADO_NO_PERMITE_CANCELAR y el reembolso queda "—" | API |
-| TC-115 | Estados en los que se puede cancelar [] | TE | el pedido de Rosa en "Entregado" | Rosa intenta cancelarlo | responde 409 ESTADO_NO_PERMITE_CANCELAR y el reembolso queda "—" | API |
+| TC-110 | Estados en los que se puede cancelar [estado=Pendiente de pago] | TE | el pedido de Rosa en "Pendiente de pago" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "No aplica" | API |
+| TC-111 | Estados en los que se puede cancelar [estado=Pago por validar] | TE | el pedido de Rosa en "Pago por validar" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
+| TC-112 | Estados en los que se puede cancelar [estado=Diseño en revisión] | TE | el pedido de Rosa en "Diseño en revisión" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
+| TC-113 | Estados en los que se puede cancelar [estado=Diseño observado] | TE | el pedido de Rosa en "Diseño observado" | Rosa intenta cancelarlo | responde 200 y el reembolso queda "Pendiente" | API |
+| TC-114 | Estados en los que se puede cancelar [estado=En producción] | TE | el pedido de Rosa en "En producción" | Rosa intenta cancelarlo | responde 409 ESTADO_NO_PERMITE_CANCELAR y el reembolso queda "—" | API |
+| TC-115 | Estados en los que se puede cancelar [estado=Entregado] | TE | el pedido de Rosa en "Entregado" | Rosa intenta cancelarlo | responde 409 ESTADO_NO_PERMITE_CANCELAR y el reembolso queda "—" | API |
 | TC-116 | Pedido ajeno y motivo faltante | SEC | — | 1) Carlos intenta cancelar el pedido "BLZ-2026-000001" de Rosa 2) Rosa cancela con el motivo "Otro" y el texto "No sé" | 1) responde 404 NO_ENCONTRADO 2) responde 422 MOTIVO_INVALIDO | API |
 | TC-117 | Cancelación simultánea a la aprobación del diseño | CONC | el pedido de Rosa en "Diseño en revisión" con version 4 | Rosa cancela y la administradora aprueba el diseño, ambas con version 4 | solo una acción prospera; la otra recibe 409 ESTADO_CAMBIO con el estado actual del pedido | API |
 
@@ -312,10 +312,10 @@
 | ID | Escenario | Técnica | Precondición | Pasos | Resultado esperado | Ej. |
 |---|---|---|---|---|---|---|
 | TC-135 | Pagar y validar el saldo | EP | el pedido de 51 platos con total S/ 1 083.75 y adelanto validado de S/ 541.88, en "En producción" | 1) Rosa registra el saldo con "Plin", operación "PL99001122" y "plin.png" 2) la administradora valida el saldo | 1) responde 201 con un pago tipo "saldo" de S/ 541.87 en "Por validar"; el pedido sigue en "En producción" 2) el pedido muestra "Saldo pagado" | API |
-| TC-136 | Estados en los que se acepta el saldo [] | TE | un pedido con adelanto validado en "Pago por validar" | Rosa registra el saldo | responde 409 ESTADO_NO_PERMITE_PAGO | API |
-| TC-137 | Estados en los que se acepta el saldo [] | TE | un pedido con adelanto validado en "Diseño en revisión" | Rosa registra el saldo | responde 201 | API |
-| TC-138 | Estados en los que se acepta el saldo [] | TE | un pedido con adelanto validado en "Listo para entrega" | Rosa registra el saldo | responde 201 | API |
-| TC-139 | Estados en los que se acepta el saldo [] | TE | un pedido con adelanto validado en "Entregado" | Rosa registra el saldo | responde 409 ESTADO_NO_PERMITE_PAGO | API |
+| TC-136 | Estados en los que se acepta el saldo [estado=Pago por validar] | TE | un pedido con adelanto validado en "Pago por validar" | Rosa registra el saldo | responde 409 ESTADO_NO_PERMITE_PAGO | API |
+| TC-137 | Estados en los que se acepta el saldo [estado=Diseño en revisión] | TE | un pedido con adelanto validado en "Diseño en revisión" | Rosa registra el saldo | responde 201 | API |
+| TC-138 | Estados en los que se acepta el saldo [estado=Listo para entrega] | TE | un pedido con adelanto validado en "Listo para entrega" | Rosa registra el saldo | responde 201 | API |
+| TC-139 | Estados en los que se acepta el saldo [estado=Entregado] | TE | un pedido con adelanto validado en "Entregado" | Rosa registra el saldo | responde 409 ESTADO_NO_PERMITE_PAGO | API |
 | TC-140 | Entrega sin saldo y pedido pagado al 100 % | EG | un pedido con adelanto validado y saldo "Por validar", en "Listo para entrega"; un pedido pagado al 100 % | 1) la administradora lo avanza a "Entregado" 2) Rosa intenta registrar un saldo | 1) responde 409 SALDO_PENDIENTE 2) responde 409 SIN_SALDO_PENDIENTE | API |
 | TC-141 | Entrega y validación del saldo al mismo tiempo | CONC | un pedido en "Listo para entrega" con saldo "Por validar" | la administradora valida el saldo y, en otra pestaña, avanza a "Entregado" con la version anterior | la validación responde 200; el avance responde 409 ESTADO_CAMBIO; tras recargar puede avanzar a "Entregado" | API |
 
@@ -370,10 +370,10 @@
 | ID | Escenario | Técnica | Precondición | Pasos | Resultado esperado | Ej. |
 |---|---|---|---|---|---|---|
 | TC-165 | Ver la línea de tiempo | EP | el pedido "BLZ-2026-000001" de Rosa confirmado, pagado, observado, corregido y aprobado | Rosa abre su detalle | ve los eventos en orden con fecha y hora de Lima, cada uno con su comentario; ve el pago de S/ 126.30 "Validado" y el estado actual "En producción" | API |
-| TC-166 | Paginación de "Mis pedidos" [pagina=1] | BVA | Rosa tiene 0 pedidos | abre la página 1 | ve 0, con "Aún no tienes pedidos" pedidos | API |
-| TC-167 | Paginación de "Mis pedidos" [pagina=1] | BVA | Rosa tiene 10 pedidos | abre la página 1 | ve 10 pedidos | API |
-| TC-168 | Paginación de "Mis pedidos" [pagina=2] | BVA | Rosa tiene 11 pedidos | abre la página 2 | ve 1 pedidos | API |
-| TC-169 | Pedido ajeno y comentario con HTML | SEC | un comentario de observación "<script>alert(1)</script> revisa el logo" | 1) Carlos abre "BLZ-2026-000001" 2) Rosa abre el detalle | 1) responde 404 NO_ENCONTRADO 2) el comentario se muestra como texto y no se ejecuta ningún script | API |
+| TC-166 | Paginación de "Mis pedidos" [total=0, pagina=1] | BVA | Rosa tiene 0 pedidos | abre la página 1 | ve 0, con "Aún no tienes pedidos" pedidos | API |
+| TC-167 | Paginación de "Mis pedidos" [total=10, pagina=1] | BVA | Rosa tiene 10 pedidos | abre la página 1 | ve 10 pedidos | API |
+| TC-168 | Paginación de "Mis pedidos" [total=11, pagina=2] | BVA | Rosa tiene 11 pedidos | abre la página 2 | ve 1 pedidos | API |
+| TC-169 | Pedido ajeno y comentario con HTML | SEC | un comentario de observación "<script>alert(1)</script> revisa el logo" | 1) Carlos abre "BLZ-2026-000001" 2) Rosa abre el detalle | 1) responde 404 NO_ENCONTRADO 2) el comentario se muestra como texto y no se ejecuta ningún script | UI |
 | TC-170 | Estado que cambia mientras se mira | CONC | Rosa abrió el detalle con el estado "Diseño en revisión" | la administradora aprueba el diseño y Rosa recarga la página | Rosa ve "En producción" | API |
 
 ### HU-022: Avisos por correo
@@ -396,10 +396,10 @@
 | ID | Escenario | Técnica | Precondición | Pasos | Resultado esperado | Ej. |
 |---|---|---|---|---|---|---|
 | TC-177 | Filtrar los pedidos por validar | EP | 3 pedidos en "Pago por validar" y 5 en otros estados | la administradora filtra por "Pago por validar" | ve 3 pedidos, el más reciente primero; el resumen muestra 8 pedidos en total, repartidos por estado | API |
-| TC-178 | Fronteras del rango de fechas [] | BVA | un pedido confirmado el 30/11/2026 23:59:59 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido no aparece | API |
-| TC-179 | Fronteras del rango de fechas [] | BVA | un pedido confirmado el 01/12/2026 00:00:00 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido aparece | API |
-| TC-180 | Fronteras del rango de fechas [] | BVA | un pedido confirmado el 15/12/2026 23:59:59 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido aparece | API |
-| TC-181 | Fronteras del rango de fechas [] | BVA | un pedido confirmado el 16/12/2026 00:00:00 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido no aparece | API |
+| TC-178 | Fronteras del rango de fechas [fecha=30/11/2026 23:59:59] | BVA | un pedido confirmado el 30/11/2026 23:59:59 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido no aparece | API |
+| TC-179 | Fronteras del rango de fechas [fecha=01/12/2026 00:00:00] | BVA | un pedido confirmado el 01/12/2026 00:00:00 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido aparece | API |
+| TC-180 | Fronteras del rango de fechas [fecha=15/12/2026 23:59:59] | BVA | un pedido confirmado el 15/12/2026 23:59:59 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido aparece | API |
+| TC-181 | Fronteras del rango de fechas [fecha=16/12/2026 00:00:00] | BVA | un pedido confirmado el 16/12/2026 00:00:00 hora de Lima | la administradora filtra del 01/12/2026 al 15/12/2026 | el pedido no aparece | API |
 | TC-182 | Rango inválido y filtro sin resultados | EG | — | 1) filtra del 15/12/2026 al 01/12/2026 2) filtra por el cliente "zzzz" | 1) responde 422 RANGO_INVALIDO 2) ve "No hay pedidos con estos filtros" | API |
 | TC-183 | Filtro parcial por cliente y paginación | BVA | 25 pedidos de "Rosa Díaz" | filtra por "ROSA" | la página 1 muestra 20 pedidos y la página 2 muestra 5 | API |
 
@@ -421,7 +421,7 @@
 
 | ID | Escenario | Técnica | Precondición | Pasos | Resultado esperado | Ej. |
 |---|---|---|---|---|---|---|
-| TC-191 | Flujo completo con pago total y recojo | E2E | Visitante sin cuenta; catálogo de la tabla 5.1 con stock | 1) Se registra como "Lucía Ramos" (lucia.ramos@correo.test) 2) personaliza 3 llaveros rectangulares con "iniciales.png" 3) confirma con recojo 4) registra pago total por Yape 5) la administradora valida, aprueba el diseño y avanza a Listo para entrega y Entregado | Pedido "Entregado" con total S/ 24.00; 7 eventos en el historial; correos de cada cambio en el buzón de pruebas | API |
+| TC-191 | Flujo completo con pago total y recojo | E2E | Visitante sin cuenta; catálogo de la tabla 5.1 con stock | 1) Se registra como "Lucía Ramos" (lucia.ramos@correo.test) 2) personaliza 3 llaveros rectangulares con "iniciales.png" 3) confirma con recojo 4) registra pago total por Yape 5) la administradora valida, aprueba el diseño y avanza a Listo para entrega y Entregado | Pedido "Entregado" con total S/ 24.00; 6 eventos en el historial; un correo a Lucía por cada cambio de estado (6) en el buzón de pruebas | API |
 | TC-192 | Flujo con adelanto, observación, corrección, saldo y delivery | E2E | Rosa con sesión; stock suficiente | 1) Pide 12 tazas blancas con delivery a Miraflores 2) paga adelanto S/ 126.30 3) la administradora valida y observa el diseño 4) Rosa corrige 5) la administradora aprueba y avanza a Listo para entrega 6) Rosa paga el saldo S/ 126.30 7) la administradora lo valida y entrega | Pedido "Entregado"; dos pagos validados que suman S/ 252.60; diseño en versión 2; historial completo | API |
 | TC-193 | Flujo con pago rechazado y cancelación automática | E2E | Rosa con sesión; reloj controlable | 1) Confirma 5 polos blancos M 2) paga 3) la administradora rechaza con "Comprobante ilegible" 4) pasan 48 h sin nuevo pago | Pedido "Cancelado" por el sistema; reembolso "No aplica"; stock de polo blanco M devuelto | API |
 | TC-194 | XSS almacenado en el nombre del cliente | SEC | Visitante sin cuenta | Se registra con nombres "<img src=x onerror=alert(1)>" | 422 NOMBRE_INVALIDO; nada se ejecuta en el panel de la administradora | API |
@@ -478,8 +478,8 @@
 | Requerimientos funcionales P0 cubiertos | 34 de 34 |
 | Hallazgos de la auditoría trazados | 152 de 152, a través de su historia |
 | Casos de prueba | 203 |
-| Ejecutables por API | 192 |
-| Ejecutables en navegador (UI) | 8 |
+| Ejecutables por API | 191 |
+| Ejecutables en navegador (UI) | 9 |
 | No simulables (BLOCKED) | 3 |
 
 | Técnica | Casos |

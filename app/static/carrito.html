@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrito · BLZ Sublimación</title>
+<link rel="stylesheet" href="/estilos.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-pagina="carrito">
+<main>
+  <h1>Tu carrito</h1>
+  <div class="detalle">
+    <div class="lista" id="lineas"></div>
+    <div class="tarjeta" id="checkout">
+      <h2>Entrega</h2>
+      <label for="modalidad">Modalidad</label>
+      <select id="modalidad"><option value="recojo">Recojo en tienda (gratis)</option><option value="delivery">Delivery</option></select>
+      <div id="campos-delivery" class="oculto">
+        <label for="distrito">Distrito</label><select id="distrito"></select>
+        <label for="direccion">Dirección</label><input id="direccion" maxlength="250">
+        <label for="referencia">Referencia (opcional)</label><input id="referencia" maxlength="250">
+      </div>
+      <div class="error" id="error-entrega"></div>
+      <label for="receptor">Quién recibe</label><input id="receptor">
+      <label for="celular">Celular</label><input id="celular" inputmode="numeric" placeholder="9XXXXXXXX">
+      <div class="resumen-precio">
+        <div><span>Subtotal</span><b id="res-subtotal">—</b></div>
+        <div><span>Descuento</span><b id="res-descuento">—</b></div>
+        <div><span>Delivery</span><b id="res-delivery">—</b></div>
+        <div><span>Total</span><b id="res-total">—</b></div>
+        <div><span>Entrega estimada</span><b id="res-fecha">—</b></div>
+      </div>
+      <p><button class="boton" id="confirmar">Confirmar pedido</button></p>
+      <div class="error" id="error-confirmar"></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

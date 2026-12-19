@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producto · BLZ Sublimación</title>
+<link rel="stylesheet" href="/estilos.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-pagina="producto">
+<main>
+  <div class="fila"><h1 id="nombre">Producto</h1><span id="estado" class="etq">Disponible</span></div>
+  <div class="detalle">
+    <div>
+      <div class="lienzo" id="lienzo">
+        <div class="area" id="area">
+          <div class="vacio" id="prev-vacio">Sube tu diseño para ver la vista previa</div>
+          <img id="prev-img" class="oculto" alt="Vista previa del diseño">
+          <div class="vacio oculto" id="prev-pdf">📄 La vista previa no está disponible para PDF</div>
+          <div class="texto" id="prev-texto"></div>
+        </div>
+      </div>
+      <p class="nota" id="nota-preview">Vista previa referencial; los colores pueden variar ligeramente</p>
+      <p id="descripcion" class="nota"></p>
+    </div>
+    <div class="tarjeta">
+      <div id="atributos"></div>
+      <label for="archivo">Tu diseño (PNG, JPG o PDF, hasta 10 MB)</label>
+      <input type="file" id="archivo" accept=".png,.jpg,.jpeg,.pdf">
+      <label for="texto">Texto personalizado (opcional, hasta 30 caracteres)</label>
+      <input id="texto" maxlength="60" placeholder="Ej.: Feliz cumple, Ana">
+      <div class="error" id="error-texto"></div>
+      <label for="cantidad">Cantidad (1 a 200)</label>
+      <input type="number" id="cantidad" min="1" max="200" value="1">
+      <div class="resumen-precio" id="cotizacion"></div>
+      <p><button class="boton" id="agregar">Agregar al carrito</button></p>
+      <div class="error" id="mensaje-agregar"></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

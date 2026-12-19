@@ -146,7 +146,7 @@ La Fase 5 ejecuta de mayor a menor riesgo; dentro de un nivel, primero el riesgo
 
 | Nivel | Riesgos | Casos | API | UI | No simulables |
 |---|---|---|---|---|---|
-| P1 Crítico | R-01, R-02, R-04, R-05, R-03 | 120 | 119 | 1 | 0 |
+| P1 Crítico | R-01, R-02, R-04, R-05, R-03 | 120 | 118 | 2 | 0 |
 | P2 Alto | R-06, R-07, R-08 | 59 | 59 | 0 | 0 |
 | P3 Medio | R-09, R-12, R-10, R-11 | 24 | 14 | 7 | 3 |
 | P4 Bajo | — | 0 | 0 | 0 | 0 |
@@ -339,7 +339,7 @@ Regla: tras ejecutar todos los casos, P baja 2 puntos si era 3 o más, y 1 punto
 | 114 | TC-166 | HU-021 | R-03 | P1 | API |
 | 115 | TC-167 | HU-021 | R-03 | P1 | API |
 | 116 | TC-168 | HU-021 | R-03 | P1 | API |
-| 117 | TC-169 | HU-021 | R-03 | P1 | API |
+| 117 | TC-169 | HU-021 | R-03 | P1 | UI |
 | 118 | TC-170 | HU-021 | R-03 | P1 | API |
 | 119 | TC-195 | TRANSVERSAL | R-03 | P1 | API |
 | 120 | TC-196 | TRANSVERSAL | R-03 | P1 | API |

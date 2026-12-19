@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresar · BLZ Sublimación</title>
+<link rel="stylesheet" href="/estilos.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-pagina="login">
+<main>
+  <div class="dos">
+    <form class="tarjeta" id="form-login">
+      <h1>Ingresar</h1>
+      <label for="correo">Correo</label><input id="correo" type="email" autocomplete="username">
+      <label for="contrasena">Contraseña</label><input id="contrasena" type="password" autocomplete="current-password">
+      <p><button class="boton" id="ingresar">Ingresar</button></p>
+      <div class="error" id="error-login"></div>
+    </form>
+    <form class="tarjeta" id="form-registro">
+      <h1>Crear cuenta</h1>
+      <label for="r-nombres">Nombres</label><input id="r-nombres">
+      <label for="r-apellidos">Apellidos</label><input id="r-apellidos">
+      <label for="r-correo">Correo</label><input id="r-correo" type="email">
+      <label for="r-celular">Celular</label><input id="r-celular" inputmode="numeric" placeholder="9XXXXXXXX">
+      <label for="r-contrasena">Contraseña (8 a 64 caracteres, con letras y números)</label><input id="r-contrasena" type="password">
+      <label><input type="checkbox" id="r-consentimiento" style="width:auto"> Acepto el tratamiento de mis datos personales (Ley N.º 29733)</label>
+      <p><button class="boton" id="registrar">Crear cuenta</button></p>
+      <div class="error" id="error-registro"></div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

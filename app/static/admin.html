@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · BLZ Sublimación</title>
+<link rel="stylesheet" href="/estilos.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-pagina="admin">
+<main>
+  <h1>Panel de pedidos</h1>
+  <div class="cards" id="resumen"></div>
+  <h2>Pedidos</h2>
+  <div class="tarjeta filtros">
+    <div><label for="f-estado">Estado</label><select id="f-estado"></select></div>
+    <div><label for="f-desde">Desde</label><input type="date" id="f-desde"></div>
+    <div><label for="f-hasta">Hasta</label><input type="date" id="f-hasta"></div>
+    <div><label for="f-cliente">Cliente</label><input id="f-cliente" placeholder="Nombre o correo"></div>
+    <div><button class="boton" id="buscar">Filtrar</button></div>
+  </div>
+  <div id="lista" style="margin-top:12px"></div>
+  <div id="detalle" style="margin-top:20px"></div>
+</main>
+</body>
+</html>
